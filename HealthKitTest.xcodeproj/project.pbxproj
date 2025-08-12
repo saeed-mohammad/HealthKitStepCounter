@@ -13,6 +13,9 @@
 		8028CFF82E4B786C00F16DB9 /* Base in Resources */ = {isa = PBXBuildFile; fileRef = 8028CFF72E4B786C00F16DB9 /* Base */; };
 		8028CFFA2E4B786D00F16DB9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8028CFF92E4B786D00F16DB9 /* Assets.xcassets */; };
 		8028CFFD2E4B786D00F16DB9 /* Base in Resources */ = {isa = PBXBuildFile; fileRef = 8028CFFC2E4B786D00F16DB9 /* Base */; };
+		8028D0062E4B8E0F00F16DB9 /* HealthKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8028D0052E4B8E0F00F16DB9 /* HealthKitManager.swift */; };
+		8028D0082E4B90AF00F16DB9 /* HealthViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8028D0072E4B90AF00F16DB9 /* HealthViewModel.swift */; };
+		8028D00A2E4B93FF00F16DB9 /* ViewController1.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8028D0092E4B93FF00F16DB9 /* ViewController1.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -24,6 +27,11 @@
 		8028CFF92E4B786D00F16DB9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		8028CFFC2E4B786D00F16DB9 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		8028CFFE2E4B786D00F16DB9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		8028D0042E4B792300F16DB9 /* HealthKitTest.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = HealthKitTest.entitlements; sourceTree = "<group>"; };
+		8028D0052E4B8E0F00F16DB9 /* HealthKitManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitManager.swift; sourceTree = "<group>"; };
+		8028D0072E4B90AF00F16DB9 /* HealthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthViewModel.swift; sourceTree = "<group>"; };
+		8028D0092E4B93FF00F16DB9 /* ViewController1.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController1.swift; sourceTree = "<group>"; };
+		8028D00E2E4B9B3700F16DB9 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -56,15 +64,44 @@
 		8028CFEF2E4B786C00F16DB9 /* HealthKitTest */ = {
 			isa = PBXGroup;
 			children = (
+				8028D0042E4B792300F16DB9 /* HealthKitTest.entitlements */,
 				8028CFF02E4B786C00F16DB9 /* AppDelegate.swift */,
 				8028CFF22E4B786C00F16DB9 /* SceneDelegate.swift */,
-				8028CFF42E4B786C00F16DB9 /* ViewController.swift */,
+				8028D00B2E4B9ABA00F16DB9 /* Model */,
+				8028D00D2E4B9AE800F16DB9 /* View */,
+				8028D00C2E4B9AC700F16DB9 /* ViewModel */,
 				8028CFF62E4B786C00F16DB9 /* Main.storyboard */,
 				8028CFF92E4B786D00F16DB9 /* Assets.xcassets */,
 				8028CFFB2E4B786D00F16DB9 /* LaunchScreen.storyboard */,
 				8028CFFE2E4B786D00F16DB9 /* Info.plist */,
+				8028D00E2E4B9B3700F16DB9 /* README.md */,
 			);
 			path = HealthKitTest;
+			sourceTree = "<group>";
+		};
+		8028D00B2E4B9ABA00F16DB9 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				8028D0052E4B8E0F00F16DB9 /* HealthKitManager.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		8028D00C2E4B9AC700F16DB9 /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				8028D0072E4B90AF00F16DB9 /* HealthViewModel.swift */,
+			);
+			path = ViewModel;
+			sourceTree = "<group>";
+		};
+		8028D00D2E4B9AE800F16DB9 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				8028CFF42E4B786C00F16DB9 /* ViewController.swift */,
+				8028D0092E4B93FF00F16DB9 /* ViewController1.swift */,
+			);
+			path = View;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -138,8 +175,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8028D00A2E4B93FF00F16DB9 /* ViewController1.swift in Sources */,
 				8028CFF52E4B786C00F16DB9 /* ViewController.swift in Sources */,
 				8028CFF12E4B786C00F16DB9 /* AppDelegate.swift in Sources */,
+				8028D0062E4B8E0F00F16DB9 /* HealthKitManager.swift in Sources */,
+				8028D0082E4B90AF00F16DB9 /* HealthViewModel.swift in Sources */,
 				8028CFF32E4B786C00F16DB9 /* SceneDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -290,6 +330,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = HealthKitTest/HealthKitTest.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = D4LZ35P99Y;
@@ -318,6 +359,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = HealthKitTest/HealthKitTest.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = D4LZ35P99Y;
