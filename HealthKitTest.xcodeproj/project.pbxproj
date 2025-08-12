@@ -49,6 +49,7 @@
 			isa = PBXGroup;
 			children = (
 				8028CFEF2E4B786C00F16DB9 /* HealthKitTest */,
+				8028D00E2E4B9B3700F16DB9 /* README.md */,
 				8028CFEE2E4B786C00F16DB9 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -74,7 +75,6 @@
 				8028CFF92E4B786D00F16DB9 /* Assets.xcassets */,
 				8028CFFB2E4B786D00F16DB9 /* LaunchScreen.storyboard */,
 				8028CFFE2E4B786D00F16DB9 /* Info.plist */,
-				8028D00E2E4B9B3700F16DB9 /* README.md */,
 			);
 			path = HealthKitTest;
 			sourceTree = "<group>";
