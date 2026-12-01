@@ -15,7 +15,6 @@
 		8028CFFD2E4B786D00F16DB9 /* Base in Resources */ = {isa = PBXBuildFile; fileRef = 8028CFFC2E4B786D00F16DB9 /* Base */; };
 		8028D0062E4B8E0F00F16DB9 /* HealthKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8028D0052E4B8E0F00F16DB9 /* HealthKitManager.swift */; };
 		8028D0082E4B90AF00F16DB9 /* HealthViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8028D0072E4B90AF00F16DB9 /* HealthViewModel.swift */; };
-		8028D00A2E4B93FF00F16DB9 /* ViewController1.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8028D0092E4B93FF00F16DB9 /* ViewController1.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -30,7 +29,6 @@
 		8028D0042E4B792300F16DB9 /* HealthKitTest.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = HealthKitTest.entitlements; sourceTree = "<group>"; };
 		8028D0052E4B8E0F00F16DB9 /* HealthKitManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitManager.swift; sourceTree = "<group>"; };
 		8028D0072E4B90AF00F16DB9 /* HealthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthViewModel.swift; sourceTree = "<group>"; };
-		8028D0092E4B93FF00F16DB9 /* ViewController1.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController1.swift; sourceTree = "<group>"; };
 		8028D00E2E4B9B3700F16DB9 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -99,7 +97,6 @@
 			isa = PBXGroup;
 			children = (
 				8028CFF42E4B786C00F16DB9 /* ViewController.swift */,
-				8028D0092E4B93FF00F16DB9 /* ViewController1.swift */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -175,7 +172,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8028D00A2E4B93FF00F16DB9 /* ViewController1.swift in Sources */,
 				8028CFF52E4B786C00F16DB9 /* ViewController.swift in Sources */,
 				8028CFF12E4B786C00F16DB9 /* AppDelegate.swift in Sources */,
 				8028D0062E4B8E0F00F16DB9 /* HealthKitManager.swift in Sources */,
@@ -336,6 +332,8 @@
 				DEVELOPMENT_TEAM = D4LZ35P99Y;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HealthKitTest/Info.plist;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "We use your step count to track your activity.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "We update your step count for testing purposes.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
@@ -365,6 +363,8 @@
 				DEVELOPMENT_TEAM = D4LZ35P99Y;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HealthKitTest/Info.plist;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "We use your step count to track your activity.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "We update your step count for testing purposes.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;

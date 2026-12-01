@@ -8,52 +8,78 @@
 import Foundation
 import HealthKit
 
-class HealthKitManager {
-   
-   let healthStore = HKHealthStore()
-   
-   func requestAuthorization(completion: @escaping(Bool)->Void){
-      guard HKHealthStore.isHealthDataAvailable() else {
-         print("HealthKit not available on this device")
-         completion(false)
-         return
-      }
-      
-      let stepType = HKQuantityType.quantityType(forIdentifier: .stepCount)!
-      healthStore.requestAuthorization(toShare: [stepType], read: [stepType]) { success, error in
-         if let error = error {
-            print("Authorization error: \(error.localizedDescription)")
-         }
-         completion(success)
+enum HealthKitError: LocalizedError {
+   case notAvailable
+   case notAuthorized
+   case underlying(Error)
+
+   var errorDescription: String? {
+      switch self {
+      case .notAvailable:
+         return "Health data is not available on this device."
+      case .notAuthorized:
+         return "Health access was not granted. Enable it in Settings > Health > Data Access."
+      case .underlying(let error):
+         return error.localizedDescription
       }
    }
-   
-   func getTodaySteps(completion: @escaping (Double) -> Void) {
-      let stepType = HKQuantityType.quantityType(forIdentifier: .stepCount)!
+}
+
+class HealthKitManager {
+
+   private let healthStore = HKHealthStore()
+   private let stepType = HKQuantityType.quantityType(forIdentifier: .stepCount)!
+
+   func requestAuthorization(completion: @escaping (Result<Void, HealthKitError>) -> Void) {
+      guard HKHealthStore.isHealthDataAvailable() else {
+         completion(.failure(.notAvailable))
+         return
+      }
+
+      healthStore.requestAuthorization(toShare: [stepType], read: [stepType]) { success, error in
+         if let error = error {
+            completion(.failure(.underlying(error)))
+         } else {
+            // `success` only means the prompt completed. Read access can't be
+            // detected; write access is checked via authorizationStatus.
+            completion(.success(()))
+         }
+      }
+   }
+
+   func getTodaySteps(completion: @escaping (Result<Double, HealthKitError>) -> Void) {
       let startOfDay = Calendar.current.startOfDay(for: Date())
       let predicate = HKQuery.predicateForSamples(withStart: startOfDay, end: Date())
-      let query = HKStatisticsQuery(quantityType: stepType, quantitySamplePredicate: predicate, options: .cumulativeSum) { _, result, _ in
-         
-         let steps = result?.sumQuantity()?.doubleValue(for: HKUnit.count()) ?? 0
-         completion(steps)
+      let query = HKStatisticsQuery(quantityType: stepType, quantitySamplePredicate: predicate, options: .cumulativeSum) { _, result, error in
+         if let error = error as? HKError, error.code == .errorNoData {
+            // No samples today is a valid state, not a failure.
+            completion(.success(0))
+         } else if let error = error {
+            completion(.failure(.underlying(error)))
+         } else {
+            completion(.success(result?.sumQuantity()?.doubleValue(for: HKUnit.count()) ?? 0))
+         }
       }
       healthStore.execute(query)
    }
-   
-   func addSteps(steps: Double,completion: @escaping (Bool) -> Void) {
-      let stepType = HKQuantityType.quantityType(forIdentifier: .stepCount)!
+
+   func addSteps(steps: Double, completion: @escaping (Result<Void, HealthKitError>) -> Void) {
+      guard healthStore.authorizationStatus(for: stepType) == .sharingAuthorized else {
+         completion(.failure(.notAuthorized))
+         return
+      }
+
       let quantity = HKQuantity(unit: HKUnit.count(), doubleValue: steps)
-      let sample = HKQuantitySample(type: stepType, quantity: quantity, start: Date(), end: Date())
+      let end = Date()
+      // Record steps over a one-minute window instead of a zero-length sample.
+      let start = end.addingTimeInterval(-60)
+      let sample = HKQuantitySample(type: stepType, quantity: quantity, start: start, end: end)
       healthStore.save(sample) { success, error in
-          print("Saved: \(success)")
-         
          if let error = error {
-            print("Error saving steps: \(error.localizedDescription)")
-            return
+            completion(.failure(.underlying(error)))
+         } else {
+            completion(success ? .success(()) : .failure(.notAuthorized))
          }
-         
-         completion(success)
       }
    }
-   
 }
